@@ -134,56 +134,27 @@ class F1DataPipeline:
             # Step 2: Transform data
             transformer = DataTransformer(extractor)
 
+            # (data_type, transform method, default on failure, extra log detail)
+            transforms = [
+                ('session_results', transformer.transform_session_results, [], ''),
+                ('podium', transformer.transform_podium, [], ''),
+                ('fastest_lap', transformer.transform_fastest_lap, None, ''),
+                ('get_session_data', transformer.transform_session_info, {}, ''),
+                ('track_dominance', transformer.transform_track_dominance,
+                 {'drivers': [], 'teamColors': [], 'segments': []}, ' (top 2 finishers)'),
+                ('tyres', transformer.transform_tyres, [], ''),
+                ('lap_chart_data', transformer.transform_lap_chart_data,
+                 {'podium': [], 'laps': []}, ''),
+            ]
+
             all_data = {}
-
-            try:
-                all_data['session_results'] = transformer.transform_session_results()
-                logger.info("✓ Transformed session_results")
-            except Exception as e:
-                logger.error(f"✗ Failed to transform session_results: {e}")
-                all_data['session_results'] = []
-
-            try:
-                all_data['podium'] = transformer.transform_podium()
-                logger.info("✓ Transformed podium")
-            except Exception as e:
-                logger.error(f"✗ Failed to transform podium: {e}")
-                all_data['podium'] = []
-
-            try:
-                all_data['fastest_lap'] = transformer.transform_fastest_lap()
-                logger.info("✓ Transformed fastest_lap")
-            except Exception as e:
-                logger.error(f"✗ Failed to transform fastest_lap: {e}")
-                all_data['fastest_lap'] = None
-
-            try:
-                all_data['get_session_data'] = transformer.transform_session_info()
-                logger.info("✓ Transformed get_session_data")
-            except Exception as e:
-                logger.error(f"✗ Failed to transform get_session_data: {e}")
-                all_data['get_session_data'] = {}
-
-            try:
-                all_data['track_dominance'] = transformer.transform_track_dominance()
-                logger.info("✓ Transformed track_dominance (top 2 finishers)")
-            except Exception as e:
-                logger.error(f"✗ Failed to transform track_dominance: {e}")
-                all_data['track_dominance'] = {'drivers': [], 'teamColors': [], 'segments': []}
-
-            try:
-                all_data['tyres'] = transformer.transform_tyres()
-                logger.info("✓ Transformed tyres")
-            except Exception as e:
-                logger.error(f"✗ Failed to transform tyres: {e}")
-                all_data['tyres'] = []
-
-            try:
-                all_data['lap_chart_data'] = transformer.transform_lap_chart_data()
-                logger.info("✓ Transformed lap_chart_data")
-            except Exception as e:
-                logger.error(f"✗ Failed to transform lap_chart_data: {e}")
-                all_data['lap_chart_data'] = {'podium': [], 'laps': []}
+            for data_type, transform_fn, default, log_detail in transforms:
+                try:
+                    all_data[data_type] = transform_fn()
+                    logger.info(f"✓ Transformed {data_type}{log_detail}")
+                except Exception as e:
+                    logger.error(f"✗ Failed to transform {data_type}: {e}")
+                    all_data[data_type] = default
 
             # Step 3: Save JSON backup
             self.save_json_backup(year, grand_prix, session_type, all_data)

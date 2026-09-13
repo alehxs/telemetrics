@@ -3,26 +3,6 @@
  */
 
 /**
- * Sanitize string input by removing potentially dangerous characters
- * Prevents XSS and injection attacks
- */
-export function sanitizeString(input: string | null | undefined): string {
-  if (!input) return '';
-
-  // Remove any HTML tags
-  const withoutTags = input.replace(/<[^>]*>/g, '');
-
-  // Encode special characters
-  return withoutTags
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#x27;')
-    .replace(/\//g, '&#x2F;');
-}
-
-/**
  * Sanitize and validate year input
  */
 export function validateYear(year: number | string): number {
@@ -115,34 +95,6 @@ export function validateDataType(dataType: string): string {
   }
 
   return trimmed;
-}
-
-/**
- * Sanitize object by encoding all string values
- * Deep sanitization for nested objects
- */
-export function sanitizeObject<T>(obj: T): T {
-  if (obj === null || obj === undefined) {
-    return obj;
-  }
-
-  if (typeof obj === 'string') {
-    return sanitizeString(obj) as T;
-  }
-
-  if (Array.isArray(obj)) {
-    return obj.map(item => sanitizeObject(item)) as T;
-  }
-
-  if (typeof obj === 'object') {
-    const sanitized: any = {};
-    for (const [key, value] of Object.entries(obj)) {
-      sanitized[key] = sanitizeObject(value);
-    }
-    return sanitized as T;
-  }
-
-  return obj;
 }
 
 /**
