@@ -4,8 +4,7 @@ const Header = () => {
       <div className="flex items-center gap-3">
         <div className="w-[3px] h-6 bg-[#E10600]" />
         <h1
-          className="text-sm font-bold tracking-[0.28em] text-white uppercase"
-          style={{ fontFamily: "'Formula1 Display'" }}
+          className="font-display text-sm font-bold tracking-[0.28em] text-white uppercase"
         >
           Telemetrics
         </h1>

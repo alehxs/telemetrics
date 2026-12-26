@@ -136,7 +136,7 @@ const TyreStrategyChart = ({ year, grandPrix, session }: TelemetryComponentProps
             title: { display: false },
             ticks: {
               color: '#FFFFFF',
-              font: { size: 12, family: "'Formula1 Display'" },
+              font: { size: 12, family: "'Saira Variable', sans-serif" },
               autoSkip: false,
               maxTicksLimit: drivers.length,
               padding: 6,

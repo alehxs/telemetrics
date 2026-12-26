@@ -1,4 +1,4 @@
-@import './assets/stylesheet.css';
+@import '@fontsource-variable/saira/wdth.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -16,9 +16,6 @@ html, body, #root {
 }
 
 body {
-  font-family: 'Formula1 Display', sans-serif;
-}
-
-.session-info-container {
-  font-family: 'Formula1 Display', sans-serif;
+  font-family: 'Saira Variable', sans-serif;
+  font-stretch: 112%;
 }

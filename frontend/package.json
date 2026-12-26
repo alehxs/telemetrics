@@ -12,6 +12,7 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@fontsource-variable/saira": "^6.0.0",
     "@supabase/supabase-js": "^2.89.0",
     "axios": "^1.7.9",
     "chart.js": "^4.4.7",

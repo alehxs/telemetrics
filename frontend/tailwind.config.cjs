@@ -6,7 +6,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        formula1: ["'Formula1 Display'", 'sans-serif'],
+        display: ["'Saira Variable'", 'sans-serif'],
       },
     },
   },

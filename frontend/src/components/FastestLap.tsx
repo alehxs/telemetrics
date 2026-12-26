@@ -46,7 +46,7 @@ const FastestLap = ({ year, grandPrix, session }: TelemetryComponentProps) => {
           <div className="flex items-center gap-3 text-white">
             <div className="flex items-center gap-2">
               <img src={tyreSvgPath} alt={`${tyreCompound} Tyre`} className="w-5 h-5" />
-              <span className="font-formula1 text-sm font-bold">{formattedTime}</span>
+              <span className="font-display text-sm font-bold">{formattedTime}</span>
             </div>
             <span className="border-l border-white/50 h-4" />
             <span className="text-sm font-bold">{abbreviation}</span>
